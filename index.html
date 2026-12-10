@@ -1,1 +1,837 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="姿璇的個人網站，記錄商業實務、資料整理、科技應用與持續學習的歷程。">
+<title>姿璇 | Personal Portfolio</title>
+
+<style>
+:root {
+    --bg: #f7f7f4;
+    --white: #ffffff;
+    --text: #292d29;
+    --sub: #777e76;
+    --line: #e7e9e3;
+    --green: #718775;
+    --light: #edf1eb;
+    --max: 1050px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+    "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.9;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: var(--max);
+    margin: auto;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(247,247,244,.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    max-width: var(--max);
+    margin: auto;
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 23px;
+    font-size: 12px;
+    color: var(--sub);
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 82px);
+    line-height: 1.25;
+    margin: 25px 0;
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    color: var(--sub);
+    max-width: 600px;
+    font-size: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tags span {
+    border: 1px solid var(--line);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: var(--sub);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--text);
+    color: white;
+    padding: 11px 24px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+.btn:hover {
+    background: var(--green);
+}
+
+section {
+    padding: 85px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    font-size: 29px;
+    margin: 8px 0;
+}
+
+.section-desc {
+    color: var(--sub);
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.about-text {
+    max-width: 760px;
+    color: #555c54;
+    font-size: 15px;
+}
+
+.about-text p {
+    margin-bottom: 17px;
+}
+
+.highlight {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--light);
+    border-left: 3px solid var(--green);
+}
+
+.highlight strong {
+    color: var(--green);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 24px;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--green);
+}
+
+.card-number {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin: 12px 0 8px;
+}
+
+.card p {
+    color: var(--sub);
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    color: var(--green);
+    background: var(--light);
+    padding: 2px 10px;
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+.experience {
+    border-bottom: 1px solid var(--line);
+    padding: 25px 0;
+    display: grid;
+    grid-template-columns: 175px 1fr;
+}
+
+.experience time {
+    font-size: 12px;
+    color: var(--green);
+}
+
+.experience h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.experience p {
+    font-size: 13px;
+    color: var(--sub);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.project {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 27px;
+}
+
+.project h3 {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+.project p {
+    font-size: 13px;
+    color: var(--sub);
+}
+
+.project .tech {
+    margin-top: 18px;
+    color: var(--green);
+    font-size: 11px;
+}
+
+.project a {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--green);
+}
+
+.learning {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.learning-item {
+    padding: 20px;
+    background: white;
+    border-left: 3px solid var(--green);
+}
+
+.learning-item h3 {
+    font-size: 15px;
+}
+
+.learning-item p {
+    color: var(--sub);
+    font-size: 13px;
+}
+
+.direction {
+    background: var(--light);
+    padding: 35px;
+}
+
+.direction h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.direction p {
+    font-size: 14px;
+    color: #60675f;
+    margin-bottom: 10px;
+}
+
+.contact {
+    text-align: center;
+    background: #e9eee8;
+    padding: 65px 20px;
+    border: none;
+}
+
+.contact h2 {
+    font-size: 30px;
+}
+
+.contact p {
+    color: var(--sub);
+    font-size: 13px;
+}
+
+.contact a {
+    display: inline-block;
+    margin: 22px 10px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--green);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    font-size: 11px;
+    color: var(--sub);
+}
+
+@media(max-width:700px) {
+    .container {
+        width: 90%;
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 490px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .grid,
+    .project-grid,
+    .learning {
+        grid-template-columns: 1fr;
+    }
+
+    .experience {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container nav">
+        <a class="logo" href="#home">HS. PORTFOLIO</a>
+
+        <div class="nav-links">
+            <a href="#about">ABOUT</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#experience">EXPERIENCE</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#learning">LEARNING</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div class="container">
+    <div class="hero" id="home">
+        <div>
+            <div class="eyebrow">
+                PERSONAL PORTFOLIO · 2026
+            </div>
+
+            <h1>
+                Hello,<br>
+                I'm <span>姿璇.</span>
+            </h1>
+
+            <p class="hero-description">
+                Business × Data × Technology<br><br>
+                從商業實務出發，透過資料整理與科技應用，
+                持續探索解決問題的更多可能。
+            </p>
+
+            <div class="tags">
+                <span>Data Organization</span>
+                <span>Problem Solving</span>
+                <span>Technology</span>
+                <span>Continuous Learning</span>
+            </div>
+
+            <a href="#about" class="btn">
+                More About Me →
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+
+    <div class="section-label">01 / ABOUT ME</div>
+    <h2 class="section-title">關於我</h2>
+    <p class="section-desc">
+        Understanding the details. Connecting the possibilities.
+    </p>
+
+    <div class="about-text">
+
+        <p>
+            你好，我是姿璇。
+            我具有會計相關工作經驗，
+            過去的工作讓我熟悉數字核對、
+            資料整理及日常帳務處理。
+        </p>
+
+        <p>
+            在工作過程中，我逐漸發現自己對
+            「整理資訊、建立規則、解決問題」
+            特別有興趣。
+            面對大量且複雜的資料，
+            我喜歡先理解內容，再拆解問題，
+            找出適合的分類方式與處理邏輯。
+        </p>
+
+        <p>
+            除了原有的商業與會計背景，
+            我也開始接觸科技領域。
+            從 Excel 進階應用、Python、Pandas，
+            到 HTML、API、JSON 與 AI 工具，
+            透過實際操作與專案練習，
+            一步步建立自己的數位技能。
+        </p>
+
+        <p>
+            我不是只想學會一種工具，
+            而是希望理解工具背後的邏輯，
+            並將它運用在真實的問題上。
+        </p>
+
+        <p>
+            工作之外，我也重視生活的平衡。
+            透過重訓、皮拉提斯、語言學習、
+            旅行與攝影，持續探索不同的事物。
+        </p>
+
+    </div>
+
+    <div class="highlight">
+        <strong>My Philosophy</strong>
+        <p>
+            不急著定義自己的終點，
+            而是透過持續學習與實踐，
+            讓每一次累積都成為下一步的基礎。
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+
+    <div class="section-label">02 / SKILLS</div>
+    <h2 class="section-title">技能與能力</h2>
+    <p class="section-desc">
+        From practical experience to digital exploration.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-number">01 / BUSINESS</div>
+            <h3>會計與商業實務</h3>
+            <p>
+                日常帳務、數字核對、
+                資料檢查與商業資訊整理。
+            </p>
+            <span class="status">實務經驗</span>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02 / EXCEL</div>
+            <h3>Excel 與資料管理</h3>
+            <p>
+                資料清理、函數應用、
+                大量資料整理、分類與編碼設計。
+            </p>
+            <span class="status">實務應用</span>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03 / PYTHON</div>
+            <h3>Python & Pandas</h3>
+            <p>
+                Python 基礎語法、
+                Pandas 資料處理與分析。
+            </p>
+            <span class="status">持續學習</span>
+        </div>
+
+        <div class="card">
+            <div class="card-number">04 / WEB</div>
+            <h3>Web Development</h3>
+            <p>
+                HTML、CSS、JavaScript，
+                網頁架構與互動功能實作。
+            </p>
+            <span class="status">專案實作</span>
+        </div>
+
+        <div class="card">
+            <div class="card-number">05 / DATA</div>
+            <h3>API & JSON</h3>
+            <p>
+                REST API 基礎、
+                JSON 結構理解與外部資料串接。
+            </p>
+            <span class="status">持續學習</span>
+        </div>
+
+        <div class="card">
+            <div class="card-number">06 / AI</div>
+            <h3>AI Collaboration</h3>
+            <p>
+                AI 工具應用、問題拆解、
+                協作學習與工作流程探索。
+            </p>
+            <span class="status">持續探索</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="container">
+
+    <div class="section-label">03 / EXPERIENCE</div>
+    <h2 class="section-title">工作與實務經驗</h2>
+    <p class="section-desc">
+        Experience that shaped the way I think and work.
+    </p>
+
+    <div class="experience">
+        <time>過往工作經驗</time>
+        <div>
+            <h3>會計相關工作</h3>
+            <p>
+                負責公司帳務相關作業及日常數字核對，
+                重視資料正確性、細節檢查與作業流程。
+                從實務中培養數字敏感度、
+                邏輯思考與問題檢查能力。
+            </p>
+        </div>
+    </div>
+
+    <div class="experience">
+        <time>資料整理專案</time>
+        <div>
+            <h3>產品資料分類與編碼管理</h3>
+            <p>
+                針對不同廠商與產品系列，
+                整理原始品名、產品規格及價格資訊。
+                建立分類架構、規格對照、
+                統一命名及產品編碼規則，
+                並處理重複、缺漏與不一致的資料。
+            </p>
+            <p>
+                透過這項工作，將原本分散的產品資訊，
+                逐步轉化為具有一致規則的資料結構。
+            </p>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+
+    <div class="section-label">04 / PROJECTS</div>
+    <h2 class="section-title">作品集</h2>
+    <p class="section-desc">
+        Turning ideas into practical projects.
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project">
+            <div class="card-number">PROJECT 01</div>
+            <h3>天氣與每日穿搭網站</h3>
+            <p>
+                結合天氣資訊與日常生活需求，
+                將氣溫、體感溫度、濕度及降雨等資訊，
+                延伸為穿搭、洗衣與戶外活動建議。
+            </p>
+            <div class="tech">
+                HTML / CSS / JavaScript / Weather API
+            </div>
+            <a href="#" target="_blank">待補充作品網址 ↗</a>
+        </div>
+
+        <div class="project">
+            <div class="card-number">PROJECT 02</div>
+            <h3>日出日落查詢網站</h3>
+            <p>
+                使用氣象署開放資料，
+                練習 API 串接與 JSON 資料解析，
+                將日出、日落資訊轉換為容易閱讀的介面。
+            </p>
+            <div class="tech">
+                HTML / CSS / JavaScript / API / JSON
+            </div>
+            <a href="#" target="_blank">待補充作品網址 ↗</a>
+        </div>
+
+        <div class="project">
+            <div class="card-number">PROJECT 03</div>
+            <h3>二十四節氣介紹網站</h3>
+            <p>
+                整理二十四節氣的基本知識，
+                透過網頁呈現節氣特色與季節變化，
+                練習資訊整理與網頁內容設計。
+            </p>
+            <div class="tech">
+                HTML / CSS
+            </div>
+            <a href="#" target="_blank">待補充作品網址 ↗</a>
+        </div>
+
+        <div class="project">
+            <div class="card-number">PROJECT 04</div>
+            <h3>產品資料分類與編碼專案</h3>
+            <p>
+                整理大量產品原始資料，
+                建立產品分類、規格轉換、
+                命名標準與編碼邏輯，
+                提升資料一致性與管理效率。
+            </p>
+            <div class="tech">
+                EXCEL / DATA CLEANING / CLASSIFICATION
+            </div>
+            <span class="status">實務資料專案</span>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- LEARNING -->
+<section id="learning">
+<div class="container">
+
+    <div class="section-label">05 / LEARNING JOURNEY</div>
+    <h2 class="section-title">持續學習</h2>
+    <p class="section-desc">
+        Growth is a continuous process.
+    </p>
+
+    <div class="learning">
+
+        <div class="learning-item">
+            <h3>01. Python & Data</h3>
+            <p>
+                從基礎語法到 Pandas，
+                學習資料處理、整理與分析，
+                探索自動化的可能性。
+            </p>
+        </div>
+
+        <div class="learning-item">
+            <h3>02. Web & API</h3>
+            <p>
+                練習 HTML、CSS、JavaScript，
+                理解 API 與 JSON，
+                嘗試建立自己的實用網站。
+            </p>
+        </div>
+
+        <div class="learning-item">
+            <h3>03. AI & Technology</h3>
+            <p>
+                學習 AI 工具與協作方式，
+                探索如何利用科技提升工作效率。
+            </p>
+        </div>
+
+        <div class="learning-item">
+            <h3>04. Language</h3>
+            <p>
+                持續學習英文與西班牙文，
+                培養語言能力與國際視野。
+            </p>
+        </div>
+
+        <div class="learning-item">
+            <h3>05. Baking & Creativity</h3>
+            <p>
+                學習烘焙與實作技巧，
+                培養不同領域的專注力與創造力。
+            </p>
+        </div>
+
+        <div class="learning-item">
+            <h3>06. Health & Lifestyle</h3>
+            <p>
+                透過重訓、皮拉提斯、
+                旅行與攝影，持續探索生活。
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CAREER DIRECTION -->
+<section id="direction">
+<div class="container">
+
+    <div class="section-label">06 / FUTURE DIRECTION</div>
+    <h2 class="section-title">未來發展方向</h2>
+    <p class="section-desc">
+        Connecting my experience with new possibilities.
+    </p>
+
+    <div class="direction">
+        <h3>讓商業經驗與科技能力產生連結。</h3>
+
+        <p>
+            我希望將過去累積的商業實務、
+            資料整理與邏輯分析能力，
+            延伸至數位工具與資料應用領域。
+        </p>
+
+        <p>
+            未來持續累積資料處理、
+            自動化、網頁開發及 AI 應用能力，
+            嘗試將技術運用在實際工作情境中。
+        </p>
+
+        <p>
+            我重視的不只是學會新工具，
+            而是理解問題、找到方法，
+            並做出真正有用的成果。
+        </p>
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+    <div class="contact">
+        <div class="section-label">07 / CONTACT</div>
+
+        <h2>Let's Connect.</h2>
+
+        <p>
+            持續學習，持續實踐。
+            歡迎交流與合作。
+        </p>
+
+        <!-- 請替換成自己的真實連結 -->
+        <a href="https://github.com/" target="_blank">
+            GitHub ↗
+        </a>
+
+        <a href="mailto:your-email@example.com">
+            Email ↗
+        </a>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 姿璇 | Personal Portfolio
+    <br>
+    Stay curious. Keep growing.
+</footer>
+
+</body>
+</html>
+
